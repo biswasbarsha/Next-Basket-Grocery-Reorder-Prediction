@@ -46,7 +46,6 @@ Because `order_products__prior` contains 32.4M+ rows (3.6+ GB in memory after jo
 | **Logistic Regression** | 0.8236 | 0.2430 | 0.20 | 0.4241 | 0.3710 | 0.4948 |
 
 ### Top Reorder Drivers (SHAP)
-![SHAP Summary](shap_summary.png)
 - **`up_orders_since_last` (strongest driver):** Lower values (items bought in the customer's most recent orders) strongly increase predicted reorder probability, while items untouched for many orders push predictions sharply down.
 - **`up_order_rate` & `up_order_rate_since_first`:** Higher repeat rates across a shopper's history—especially since they first tried the product—consistently push predictions upward.
 - **`up_times_bought` & `prod_reorder_rate`:** Frequently repurchased items and products with naturally high platform-wide repeat loyalty (like milk and fresh produce staples) reinforce higher reorder scores.
