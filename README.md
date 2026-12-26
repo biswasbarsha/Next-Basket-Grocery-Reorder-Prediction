@@ -41,15 +41,15 @@ Because `order_products__prior` contains 32.4M+ rows (3.6+ GB in memory after jo
 
 | Model | ROC-AUC | F1 @ 0.50 | Best Threshold | Best F1 | Precision | Recall |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **LightGBM** | `[X.XXXX]` | `[X.XXXX]` | `[0.XX]` | `[X.XXXX]` | `[X.XXXX]` | `[X.XXXX]` |
-| **XGBoost** | `[X.XXXX]` | `[X.XXXX]` | `[0.XX]` | `[X.XXXX]` | `[X.XXXX]` | `[X.XXXX]` |
-| **Logistic Regression** | `[X.XXXX]` | `[X.XXXX]` | `[0.XX]` | `[X.XXXX]` | `[X.XXXX]` | `[X.XXXX]` |
+| **LightGBM** | 0.8303 | 0.2709 | 0.22 | **0.4363** | 0.3908 | 0.4937 |
+| **XGBoost** | **0.8304** | 0.2710 | 0.22 | 0.4361 | 0.3902 | 0.4942 |
+| **Logistic Regression** | 0.8236 | 0.2430 | 0.20 | 0.4241 | 0.3710 | 0.4948 |
 
 ### Top Reorder Drivers (SHAP)
-*(Add saved SHAP summary plot here: `![SHAP Summary](shap_summary.png)`)*
-- **`[Feature 1]`** — *(brief 1-line note from beeswarm direction)*
-- **`[Feature 2]`** — *(brief 1-line note from beeswarm direction)*
-- **`[Feature 3]`** — *(brief 1-line note from beeswarm direction)*
+![SHAP Summary](shap_summary.png)
+- **`up_orders_since_last` (strongest driver):** Lower values (items bought in the customer's most recent orders) strongly increase predicted reorder probability, while items untouched for many orders push predictions sharply down.
+- **`up_order_rate` & `up_order_rate_since_first`:** Higher repeat rates across a shopper's history—especially since they first tried the product—consistently push predictions upward.
+- **`up_times_bought` & `prod_reorder_rate`:** Frequently repurchased items and products with naturally high platform-wide repeat loyalty (like milk and fresh produce staples) reinforce higher reorder scores.
 
 ## Tech Stack
 
